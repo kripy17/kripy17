@@ -34,7 +34,7 @@
   role        : Cybersecurity Undergraduate → Aspiring SOC Analyst
   focus       : Threat Detection · Incident Response · Detection Engineering
   hands-on    : Wazuh · Sysmon · Sigma
-  in projects : Suricata · Nmap (BeyondLabs)
+  in projects : Suricata · pySigma · Scapy (BeyondArch)
   learning    : Splunk · Microsoft Sentinel
   frameworks  : MITRE ATT&CK · NIST IR
   status      : 🟢 Actively seeking SOC opportunities
@@ -122,22 +122,23 @@ A multi-phase, self-directed blue-team lab covering SIEM deployment, Windows end
 
 <a href="https://github.com/kripy17/SOC-Home-Lab"><img src="https://github-readme-stats-eight-theta.vercel.app/api/pin/?username=kripy17&repo=SOC-Home-Lab&theme=dark&bg_color=0D1117&title_color=00FF41&icon_color=00F0FF&text_color=C9D1D9&border_color=00FF41" alt="SOC Home Lab repo card" /></a>
 
-### 🔬 [BeyondLabs: Local-First SOC Workbench](https://github.com/kripy17/BeyondLabs)
+### 🔬 [BeyondArch: Local-First SOC & DFIR Workbench](https://github.com/kripy17/BeyondArch)
 
-> *"A workbench where every tool is honest, every result is evidence-backed, and nothing is faked."*
+> *"Evidence in, case file out, on your own machine."*
 
-A local-first workbench for defensive analysts: artifact intake, phishing triage, SIEM log review and detection engineering in one app, all on your own machine. Strict no-fake-output philosophy: if a dependency is missing, you're told, not deceived.
+A workbench for SOC investigation, DFIR triage and detection engineering with 25+ integrated workspaces. Indicators carry across intake, timeline, SIEM queries and case files without re-pasting. Files are analysed statically and never executed, with no telemetry. Online lookups (VirusTotal, WHOIS/RDAP, DNS) reach out only for enrichment.
 
-| Category | Workspaces |
+| Area | What it does |
 |:--|:--|
-| 🔍 Triage & Analysis | Artifact Intake · Phishing Triage · Safe URL Analysis · Attachment Triage |
-| 🚨 SIEM, Detection & Alerts | SIEM Workspace · Logs & Alerts · Detection Engineering · MITRE ATT&CK · IDS Alerts |
-| 🛠️ Recon & Toolkit | Recon & OSINT · Nmap Runner · Hacking Toolkit · CyberChef |
-| 📄 Reference & Reporting | SOC Guide · Case & Report |
+| 🔍 Intake & Triage | Logs, phishing emails, URLs, files and attachments, Windows/Sysmon events, PCAP |
+| 🚨 SIEM & Hunting | SPL / KQL / EQL search and translation (incl. Velociraptor VQL) · MITRE ATT&CK matrix |
+| 🧬 Detection Engineering | Sigma, YARA and Suricata authoring · pySigma translation · rule testing |
+| 🗂️ Cases & Intel | Case management · attack timeline · investigation graph · threat actor profiles · reports |
+| 🛠️ DFIR Utilities | CyberChef-style decoder · IOC parser · diff · regex sandbox · response runbooks |
 
-`React · Vite · TypeScript · FastAPI · Python · Linux / macOS / Windows`
+`React 19 · TypeScript · Vite · FastAPI · Python · pySigma · Scapy · Docker · Linux / macOS / Windows`
 
-<a href="https://github.com/kripy17/BeyondLabs"><img src="https://github-readme-stats-eight-theta.vercel.app/api/pin/?username=kripy17&repo=BeyondLabs&theme=dark&bg_color=0D1117&title_color=00FF41&icon_color=00F0FF&text_color=C9D1D9&border_color=00FF41" alt="BeyondLabs repo card" /></a>
+<a href="https://github.com/kripy17/BeyondArch"><img src="https://github-readme-stats-eight-theta.vercel.app/api/pin/?username=kripy17&repo=BeyondArch&theme=dark&bg_color=0D1117&title_color=00FF41&icon_color=00F0FF&text_color=C9D1D9&border_color=00FF41" alt="BeyondArch repo card" /></a>
 
 ---
 
@@ -234,11 +235,11 @@ level: medium
 <img src="https://img.shields.io/badge/Windows_Event_Logs-0078D4?style=for-the-badge&logo=windows&logoColor=white" />
 <img src="https://img.shields.io/badge/Linux_Logs-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
 
-**🔧 Used in projects (BeyondLabs)**
+**🔧 Used in projects (BeyondArch)**
 
 <img src="https://img.shields.io/badge/Suricata-EF3B2D?style=for-the-badge&logoColor=white" />
-<img src="https://img.shields.io/badge/Nmap-4A90D9?style=for-the-badge&logoColor=white" />
-<img src="https://img.shields.io/badge/CyberChef-0D1117?style=for-the-badge&labelColor=0D1117&color=C9D1D9" />
+<img src="https://img.shields.io/badge/pySigma-00A99D?style=for-the-badge&logoColor=white" />
+<img src="https://img.shields.io/badge/Scapy-4A90D9?style=for-the-badge&logoColor=white" />
 
 **🧠 Frameworks**
 
@@ -275,10 +276,10 @@ level: medium
 | 📄 Incidents documented | **5** |
 | 🗺️ MITRE techniques mapped | **8** |
 | 🧪 Attacks simulated | **5** |
-| 🧰 Workspaces built (BeyondLabs) | **16** |
+| 🧰 Workspaces built (BeyondArch) | **25+** |
 | 🚨 Alerts generated in lab | **68** |
 
-<sub>Sourced from <a href="https://github.com/kripy17/SOC-Home-Lab">SOC Home Lab</a> and <a href="https://github.com/kripy17/BeyondLabs">BeyondLabs</a>. Not aspirational, just counted.</sub>
+<sub>Sourced from <a href="https://github.com/kripy17/SOC-Home-Lab">SOC Home Lab</a> and <a href="https://github.com/kripy17/BeyondArch">BeyondArch</a>. Not aspirational, just counted.</sub>
 
 </div>
 
@@ -288,7 +289,7 @@ level: medium
 
 ```diff
 + [ACTIVE]    📚 Studying: CompTIA Security+ (SY0-701)
-+ [ACTIVE]    🔬 Building: BeyondLabs, local-first SOC workbench
++ [ACTIVE]    🔬 Building: BeyondArch, local-first SOC workbench
 + [ACTIVE]    🎯 Practicing: TryHackMe SOC Level 1 Path
 + [ACTIVE]    📖 Reading: MITRE ATT&CK technique docs (yes, for fun)
 - [LOCKED]    👑 Boss Fight: Land my first SOC Analyst role
