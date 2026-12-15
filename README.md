@@ -14,7 +14,7 @@
 
 ## 🐱 About Me
 
-<p>Cybersecurity undergraduate and aspiring SOC Tier 1 analyst who builds real SOC environments rather than just studying them. Hands-on with SIEM deployment, Windows endpoint telemetry, attack simulation and structured incident reporting, and focused on alert triage, log correlation and detection engineering. Looking to join a blue team that values analysts who ask "why" before closing a ticket.</p>
+<p>Cybersecurity undergraduate and aspiring SOC Tier 1 analyst who builds real SOC environments rather than just studying them. Hands-on with SIEM deployment, Windows endpoint telemetry, attack simulation and structured incident reporting, and focused on alert triage, log correlation and detection engineering. I also build the tooling: an investigation workbench and a local malware sandbox. Looking to join a blue team that values analysts who ask "why" before closing a ticket.</p>
 
 <div align="center">
 
@@ -34,7 +34,7 @@
   role        : Cybersecurity Undergraduate → Aspiring SOC Analyst
   focus       : Threat Detection · Incident Response · Detection Engineering
   hands-on    : Wazuh · Sysmon · Sigma
-  in projects : Suricata · pySigma · Scapy (BeyondArch)
+  in projects : Suricata · pySigma · Scapy (BeyondArch) · QEMU/KVM · YARA (MalVim)
   learning    : Splunk · Microsoft Sentinel
   frameworks  : MITRE ATT&CK · NIST IR
   status      : 🟢 Actively seeking SOC opportunities
@@ -140,6 +140,27 @@ A workbench for SOC investigation, DFIR triage and detection engineering with 25
 
 <a href="https://github.com/kripy17/BeyondArch"><img src="https://github-readme-stats-eight-theta.vercel.app/api/pin/?username=kripy17&repo=BeyondArch&theme=dark&bg_color=0D1117&title_color=00FF41&icon_color=00F0FF&text_color=C9D1D9&border_color=00FF41" alt="BeyondArch repo card" /></a>
 
+### 🦠 [MalVim: Air-Gapped Interactive Malware Analysis Workbench](https://github.com/kripy17/MalVim)
+
+> *"Detonate it somewhere that isn't my laptop, and keep the samples off the cloud."*
+
+A rootless, offline-first malware sandbox where samples and phishing URLs run inside disposable QEMU/KVM micro-VMs on an unprivileged host. The analyst drives the live guest desktop from the browser, while process, file and network telemetry streams back out of the guest. Guest traffic never reaches the internet: it lands on local DNS, HTTP and HTTPS sinks, so C2 behaviour can be observed and decrypted without a single cloud upload.
+
+**📄 Proof of work:** [Architecture internals](https://github.com/kripy17/MalVim/blob/main/docs/ARCHITECTURE.md) · pytest suite and an end-to-end detonation check running in [CI](https://github.com/kripy17/MalVim/actions/workflows/ci.yml)
+
+| Area | What it does |
+|:--|:--|
+| 🖥️ Detonation | Alpine, Ubuntu and Windows 10 guests on copy-on-write overlays over read-only base images · authenticated noVNC proxy · per-session `strace -f` or tracerless telemetry |
+| 🌐 Network & C2 | Rootless SLIRP with `guestfwd` sinks · DNS sink · HTTPS MITM proxy to decrypt C2 locally · JA3 correlation against captured PCAP |
+| 🍯 Detection & Evasion | Honey-Vault decoy files watched via `fanotify` · anti-analysis cloaking (randomised hostname, machine-id, SMBIOS profile) · evasion trigger tracking |
+| 🧬 Memory & Extraction | Live `/proc/<pid>/mem` viewer · PE memory un-hollowing to a Ghidra-ready EXE · config extractors for AsyncRAT, Remcos, AgentTesla and others |
+| 🗂️ Reporting & Export | Forensic dossier with ATT&CK heatmap · STIX 2.1 · synthesised YARA / Sigma / Suricata rules · signed `.openware` case bundles · Splunk, Elastic and Sentinel dispatchers |
+| 🔌 Automation | Headless CLI · stdio MCP server for LLM-assisted investigation · offline CyberChef · SQLite threat vault |
+
+`Python 3.12 · FastAPI · React 19 · TypeScript · Tailwind v4 · QEMU/KVM · noVNC · SQLite · DuckDB · Docker`
+
+<a href="https://github.com/kripy17/MalVim"><img src="https://github-readme-stats-eight-theta.vercel.app/api/pin/?username=kripy17&repo=MalVim&theme=dark&bg_color=0D1117&title_color=00FF41&icon_color=00F0FF&text_color=C9D1D9&border_color=00FF41" alt="MalVim repo card" /></a>
+
 ---
 
 ## 🛡️ `> ./lab_topology.sh --show`
@@ -235,11 +256,13 @@ level: medium
 <img src="https://img.shields.io/badge/Windows_Event_Logs-0078D4?style=for-the-badge&logo=windows&logoColor=white" />
 <img src="https://img.shields.io/badge/Linux_Logs-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
 
-**🔧 Used in projects (BeyondArch)**
+**🔧 Used in projects (BeyondArch, MalVim)**
 
 <img src="https://img.shields.io/badge/Suricata-EF3B2D?style=for-the-badge&logoColor=white" />
 <img src="https://img.shields.io/badge/pySigma-00A99D?style=for-the-badge&logoColor=white" />
 <img src="https://img.shields.io/badge/Scapy-4A90D9?style=for-the-badge&logoColor=white" />
+<img src="https://img.shields.io/badge/QEMU_/_KVM-FF6600?style=for-the-badge&logo=qemu&logoColor=white" />
+<img src="https://img.shields.io/badge/YARA-8B0000?style=for-the-badge&logoColor=white" />
 
 **🧠 Frameworks**
 
@@ -252,7 +275,7 @@ level: medium
 
 **⚙️ OS, Virtualisation & Dev**
 
-<img src="https://skillicons.dev/icons?i=arch,linux,ubuntu,windows,git,github&theme=dark" />
+<img src="https://skillicons.dev/icons?i=arch,linux,ubuntu,windows,git,github,docker&theme=dark" />
 
 <img src="https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white" />
 <img src="https://img.shields.io/badge/VMware-607078?style=for-the-badge&logo=vmware&logoColor=white" />
@@ -277,9 +300,10 @@ level: medium
 | 🗺️ MITRE techniques mapped | **8** |
 | 🧪 Attacks simulated | **5** |
 | 🧰 Workspaces built (BeyondArch) | **25+** |
+| 🦠 Workspaces built (MalVim) | **11** |
 | 🚨 Alerts generated in lab | **68** |
 
-<sub>Sourced from <a href="https://github.com/kripy17/SOC-Home-Lab">SOC Home Lab</a> and <a href="https://github.com/kripy17/BeyondArch">BeyondArch</a>. Not aspirational, just counted.</sub>
+<sub>Sourced from <a href="https://github.com/kripy17/SOC-Home-Lab">SOC Home Lab</a>, <a href="https://github.com/kripy17/BeyondArch">BeyondArch</a> and <a href="https://github.com/kripy17/MalVim">MalVim</a>. Not aspirational, just counted.</sub>
 
 </div>
 
@@ -290,6 +314,7 @@ level: medium
 ```diff
 + [ACTIVE]    📚 Studying: CompTIA Security+ (SY0-701)
 + [ACTIVE]    🔬 Building: BeyondArch, local-first SOC workbench
++ [ACTIVE]    🦠 Building: MalVim, air-gapped malware analysis workbench
 + [ACTIVE]    🎯 Practicing: TryHackMe SOC Level 1 Path
 + [ACTIVE]    📖 Reading: MITRE ATT&CK technique docs (yes, for fun)
 - [LOCKED]    👑 Boss Fight: Land my first SOC Analyst role
